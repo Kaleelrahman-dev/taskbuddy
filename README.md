@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# TaskBuddy – Responsive Task Management Application
 
-## Getting Started
+TaskBuddy is a modern task management application built using **Next.js 16**, **TypeScript**, **Firebase**, and **MUI**.  
+It allows users to authenticate, create tasks, organize them with drag-and-drop, switch views, and track complete history activity.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+# 📌 Overview of Implemented Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 1. 🔐 User Authentication
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Login using **Firebase Google Sign-In**.
+- Secure user session handling.
+- Auto-create user profile in Firestore.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 2. 📝 Task Management
 
-## Learn More
+- Create, edit, delete tasks.
+- Add description, category (work/personal/etc.), tags, and due dates.
+- File attachment support via **Firebase Storage**.
+- Mark tasks as completed or pending.
 
-To learn more about Next.js, take a look at the following resources:
+## 3. 🧩 Drag & Drop (Kanban Board)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- Tasks can be rearranged using **drag-and-drop** powered by `dnd-kit`.
+- Move tasks across columns: **Todo → In Progress → Completed**.
+- Smooth animations for sorting and dragging.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 4. 🗂️ Board View & List View
 
-## Deploy on Vercel
+- List view: simple sortable task list.
+- Board view: Kanban-style layout.
+- Toggle between views anytime.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 5. 🔍 Filters & Search
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Filter tasks by:
+  - Category
+  - Tags
+  - Date range
+- Search tasks by title.
+- Sorting based on due dates (ASC/DESC).
+
+## 6. 📜 Task History / Activity Log
+
+Every task maintains a detailed history:
+
+- Created
+- Updated
+- Status changed
+- Files added/removed
+- Moved between categories
+- Deleted
+
+All entries include timestamp + user reference.
+
+## 7. 🧺 Batch Actions
+
+- Delete multiple tasks at once.
+- Mark multiple tasks as complete.
+- Bulk move tasks to another column.
+
+## 8. 📱 Responsive UI
+
+- Mobile-first design following the shared Figma layout.
+- Fully responsive: mobile, tablet, desktop.
+- Built using **MUI** responsive system.
+
+## 9. ⚙️ Rendering Methods (Next.js)
+
+- **CSR** for live task data with Firebase.
+- **SSR** for protected routes.
+- **SSG/ISR** for static content like Help/About.
+
+---
