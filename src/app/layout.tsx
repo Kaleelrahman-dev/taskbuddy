@@ -1,19 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import InitColorSchemeScript from "@mui/material/InitColorSchemeScript";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v15-appRouter";
 import "./globals.css";
-
-const geistSans = Geist({
-	variable: "--font-geist-sans",
-	subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-	variable: "--font-geist-mono",
-	subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
 	title: "TaskBuddy – Task Management App",
+	icons: {
+		icon: "/img/favicon.ico",
+	},
 	description:
 		"Organize, track, and manage your tasks with TaskBuddy. Features include drag-and-drop, task history, filters, board & list views, and Firebase authentication.",
 	keywords: [
@@ -43,9 +37,10 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en">
-			<body className={`${geistSans.variable} ${geistMono.variable}`}>
-				{children}
+		<html lang="en" suppressHydrationWarning>
+			<body>
+				<InitColorSchemeScript attribute="data" />
+				<AppRouterCacheProvider>{children}</AppRouterCacheProvider>
 			</body>
 		</html>
 	);
